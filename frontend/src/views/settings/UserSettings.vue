@@ -3,7 +3,7 @@
     <el-card class="settings-card">
       <template #header>
         <div class="card-header">
-          <el-icon><Setting /></el-icon>
+          <AppIcon name="settings" />
           <span>用户设置</span>
         </div>
       </template>
@@ -213,8 +213,9 @@
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox, type FormInstance } from 'element-plus'
-import { Setting, Plus } from '@element-plus/icons-vue'
+import { Plus } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
+import AppIcon from '@/components/AppIcon.vue'
 import { updateUserInfo, changePassword } from '@/api/auth'
 import { getAIModels, addAIModel, updateAIModel, deleteAIModel } from '@/api/models'
 import { providerOptions, getProviderConfig, capabilityLabels } from '@/config/providerOptions'

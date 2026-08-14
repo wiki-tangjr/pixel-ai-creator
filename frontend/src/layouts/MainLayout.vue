@@ -5,7 +5,7 @@
         <el-button class="mobile-menu-btn" :icon="Menu" @click="showMobileMenu = true" />
 
         <div class="logo" @click="router.push('/')">
-          <img src="/logo.svg" alt="Logo" />
+          <span class="brand-icon"><AppIcon name="ai" size="lg" label="AI创作者" /></span>
           <div class="logo-copy">
             <span class="logo-text">AI创作者</span>
             <span class="logo-subtitle">一体化创作工作台</span>
@@ -13,65 +13,75 @@
         </div>
 
         <div class="nav-wrap">
-          <el-menu :default-active="activeMenu" mode="horizontal" :ellipsis="false" router class="nav-menu">
+          <el-menu
+            :default-active="activeMenu"
+            :mode="isDesktop ? 'vertical' : 'horizontal'"
+            :ellipsis="false"
+            router
+            class="nav-menu"
+          >
+            <el-menu-item index="/">
+              <AppIcon name="dashboard" />
+              <span>工作台</span>
+            </el-menu-item>
             <el-menu-item index="/writing">
-              <el-icon><Edit /></el-icon>
+              <AppIcon name="ai" />
               <span>AI写作</span>
             </el-menu-item>
             <el-menu-item index="/image">
-              <el-icon><Picture /></el-icon>
+              <AppIcon name="ai-image" />
               <span>图片生成</span>
             </el-menu-item>
             <el-menu-item index="/video">
-              <el-icon><VideoCamera /></el-icon>
+              <AppIcon name="ai-video" />
               <span>视频生成</span>
             </el-menu-item>
             <el-menu-item index="/ppt">
-              <el-icon><Document /></el-icon>
+              <AppIcon name="template" />
               <span>PPT生成</span>
             </el-menu-item>
 
             <el-sub-menu v-if="userStore.isLoggedIn" index="/content">
               <template #title>
-                <el-icon><FolderOpened /></el-icon>
+                <AppIcon name="library" />
                 <span>内容管理</span>
               </template>
               <el-menu-item index="/history">
-                <el-icon><Clock /></el-icon>
+                <AppIcon name="clock" />
                 历史记录
               </el-menu-item>
               <el-menu-item index="/publish">
-                <el-icon><Upload /></el-icon>
+                <AppIcon name="library" />
                 发布管理
               </el-menu-item>
               <el-menu-item index="/templates">
-                <el-icon><Files /></el-icon>
+                <AppIcon name="template" />
                 模板管理
               </el-menu-item>
             </el-sub-menu>
 
             <el-sub-menu v-if="userStore.isLoggedIn" index="/credit">
               <template #title>
-                <el-icon><Wallet /></el-icon>
+                <AppIcon name="credits" />
                 <span>积分会员</span>
               </template>
-              <el-menu-item index="/credit/recharge">积分充值</el-menu-item>
-              <el-menu-item index="/credit/membership">会员购买</el-menu-item>
-              <el-menu-item index="/credit/transactions">交易记录</el-menu-item>
+              <el-menu-item index="/credit/recharge"><AppIcon name="credits" />积分充值</el-menu-item>
+              <el-menu-item index="/credit/membership"><AppIcon name="success" />会员购买</el-menu-item>
+              <el-menu-item index="/credit/transactions"><AppIcon name="usage" />交易记录</el-menu-item>
             </el-sub-menu>
 
             <el-sub-menu v-if="userStore.isAdmin" index="/operation">
               <template #title>
-                <el-icon><DataAnalysis /></el-icon>
+                <AppIcon name="usage" />
                 <span>运营管理</span>
               </template>
-              <el-menu-item index="/operation/activities">活动管理</el-menu-item>
-              <el-menu-item index="/operation/coupons">优惠券</el-menu-item>
-              <el-menu-item index="/operation/referral">推广管理</el-menu-item>
-              <el-menu-item index="/operation/statistics">数据统计</el-menu-item>
-              <el-menu-item index="/admin/users">用户管理</el-menu-item>
-              <el-menu-item index="/admin/traffic">流量统计</el-menu-item>
-              <el-menu-item index="/admin/model-usage">调用监控</el-menu-item>
+              <el-menu-item index="/operation/activities"><AppIcon name="activity" />活动管理</el-menu-item>
+              <el-menu-item index="/operation/coupons"><AppIcon name="credits" />优惠券</el-menu-item>
+              <el-menu-item index="/operation/referral"><AppIcon name="plug" />推广管理</el-menu-item>
+              <el-menu-item index="/operation/statistics"><AppIcon name="usage" />数据统计</el-menu-item>
+              <el-menu-item index="/admin/users"><AppIcon name="dashboard" />用户管理</el-menu-item>
+              <el-menu-item index="/admin/traffic"><AppIcon name="activity" />流量统计</el-menu-item>
+              <el-menu-item index="/admin/model-usage"><AppIcon name="settings" />调用监控</el-menu-item>
             </el-sub-menu>
 
 <!--            <el-sub-menu v-if="userStore.isAdmin" index="/admin">-->
@@ -95,12 +105,12 @@
       <div class="header-right">
         <template v-if="userStore.isLoggedIn">
           <div class="credit-info">
-            <el-tag v-if="userStore.user?.is_member" type="success" effect="dark">
-              <el-icon><Medal /></el-icon>
+            <el-tag v-if="userStore.user?.is_member" type="success" effect="plain">
+              <AppIcon name="success" size="sm" />
               <span>会员</span>
             </el-tag>
             <el-tag type="warning" effect="plain" @click="router.push('/credit/transactions')" style="cursor: pointer;">
-              <el-icon><CreditCard /></el-icon>
+              <AppIcon name="credits" size="sm" />
               <span>{{ userStore.user?.credits || 0 }} 积分</span>
             </el-tag>
           </div>
@@ -116,11 +126,11 @@
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item command="settings">
-                  <el-icon><Setting /></el-icon>
+                  <AppIcon name="settings" size="sm" />
                   个人设置
                 </el-dropdown-item>
                 <el-dropdown-item command="plugins">
-                  <el-icon><Connection /></el-icon>
+                  <AppIcon name="plug" size="sm" />
                   我的插件
                 </el-dropdown-item>
                 <el-dropdown-item divided command="logout">
@@ -148,7 +158,7 @@
       <template #header>
         <div class="drawer-header">
           <div class="logo" @click="router.push('/'); showMobileMenu = false">
-            <img src="/logo.svg" alt="Logo" />
+            <span class="brand-icon"><AppIcon name="ai" size="lg" label="AI创作者" /></span>
             <span>AI创作者</span>
           </div>
         </div>
@@ -178,65 +188,69 @@
       </div>
 
       <el-menu :default-active="activeMenu" class="mobile-nav-menu" @select="handleMobileMenuSelect">
+        <el-menu-item index="/">
+          <AppIcon name="dashboard" />
+          <span>工作台</span>
+        </el-menu-item>
         <el-menu-item index="/writing">
-          <el-icon><Edit /></el-icon>
+          <AppIcon name="ai" />
           <span>AI写作</span>
         </el-menu-item>
         <el-menu-item index="/image">
-          <el-icon><Picture /></el-icon>
+          <AppIcon name="ai-image" />
           <span>图片生成</span>
         </el-menu-item>
         <el-menu-item index="/video">
-          <el-icon><VideoCamera /></el-icon>
+          <AppIcon name="ai-video" />
           <span>视频生成</span>
         </el-menu-item>
         <el-menu-item index="/ppt">
-          <el-icon><Document /></el-icon>
+          <AppIcon name="template" />
           <span>PPT生成</span>
         </el-menu-item>
 
         <template v-if="userStore.isLoggedIn">
           <el-sub-menu index="/content">
             <template #title>
-              <el-icon><FolderOpened /></el-icon>
+              <AppIcon name="library" />
               <span>内容管理</span>
             </template>
-            <el-menu-item index="/history">历史记录</el-menu-item>
-            <el-menu-item index="/publish">发布管理</el-menu-item>
-            <el-menu-item index="/templates">模板管理</el-menu-item>
+            <el-menu-item index="/history"><AppIcon name="clock" />历史记录</el-menu-item>
+            <el-menu-item index="/publish"><AppIcon name="library" />发布管理</el-menu-item>
+            <el-menu-item index="/templates"><AppIcon name="template" />模板管理</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu index="/credit">
             <template #title>
-              <el-icon><Wallet /></el-icon>
+              <AppIcon name="credits" />
               <span>积分会员</span>
             </template>
-            <el-menu-item index="/credit/recharge">积分充值</el-menu-item>
-            <el-menu-item index="/credit/membership">会员购买</el-menu-item>
-            <el-menu-item index="/credit/transactions">交易记录</el-menu-item>
+            <el-menu-item index="/credit/recharge"><AppIcon name="credits" />积分充值</el-menu-item>
+            <el-menu-item index="/credit/membership"><AppIcon name="success" />会员购买</el-menu-item>
+            <el-menu-item index="/credit/transactions"><AppIcon name="usage" />交易记录</el-menu-item>
           </el-sub-menu>
 
           <el-sub-menu v-if="userStore.isAdmin" index="/operation">
             <template #title>
-              <el-icon><DataAnalysis /></el-icon>
+              <AppIcon name="usage" />
               <span>运营管理</span>
             </template>
-            <el-menu-item index="/operation/activities">活动管理</el-menu-item>
-            <el-menu-item index="/operation/coupons">优惠券</el-menu-item>
-            <el-menu-item index="/operation/referral">推广管理</el-menu-item>
-            <el-menu-item index="/operation/statistics">数据统计</el-menu-item>
-            <el-menu-item index="/admin/users">用户管理</el-menu-item>
-            <el-menu-item index="/admin/traffic">流量统计</el-menu-item>
-            <el-menu-item index="/admin/model-usage">调用监控</el-menu-item>
+            <el-menu-item index="/operation/activities"><AppIcon name="activity" />活动管理</el-menu-item>
+            <el-menu-item index="/operation/coupons"><AppIcon name="credits" />优惠券</el-menu-item>
+            <el-menu-item index="/operation/referral"><AppIcon name="plug" />推广管理</el-menu-item>
+            <el-menu-item index="/operation/statistics"><AppIcon name="usage" />数据统计</el-menu-item>
+            <el-menu-item index="/admin/users"><AppIcon name="dashboard" />用户管理</el-menu-item>
+            <el-menu-item index="/admin/traffic"><AppIcon name="activity" />流量统计</el-menu-item>
+            <el-menu-item index="/admin/model-usage"><AppIcon name="settings" />调用监控</el-menu-item>
           </el-sub-menu>
 
           <el-menu-item-group>
             <el-menu-item index="/settings">
-              <el-icon><Setting /></el-icon>
+              <AppIcon name="settings" />
               个人设置
             </el-menu-item>
             <el-menu-item index="/plugins/my-plugins">
-              <el-icon><Connection /></el-icon>
+              <AppIcon name="plug" />
               我的插件
             </el-menu-item>
           </el-menu-item-group>
@@ -268,47 +282,43 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import {
   ArrowDown,
-  Clock,
-  Connection,
-  CreditCard,
-  DataAnalysis,
-  Document,
-  Edit,
-  Files,
-  FolderOpened,
-  Medal,
   Menu,
-  Picture,
-  Setting,
   SwitchButton,
-  TrendCharts,
-  Upload,
-  User,
-  UserFilled,
-  VideoCamera,
-  Wallet,
 } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
+import AppIcon from '@/components/AppIcon.vue'
 
 const router = useRouter()
 const route = useRoute()
 const userStore = useUserStore()
 
 const showMobileMenu = ref(false)
+const isDesktop = ref(typeof window !== 'undefined' ? window.innerWidth >= 901 : true)
+
+const syncViewport = () => {
+  isDesktop.value = window.innerWidth >= 901
+}
 
 onMounted(async () => {
+  syncViewport()
+  window.addEventListener('resize', syncViewport)
   if (userStore.isLoggedIn) {
     await userStore.updateCreditInfo()
   }
 })
 
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', syncViewport)
+})
+
 const activeMenu = computed(() => {
   const path = route.path
+  if (path === '/') return '/'
   if (path.startsWith('/writing')) return '/writing'
   if (path.startsWith('/image')) return '/image'
   if (path.startsWith('/video')) return '/video'
@@ -741,6 +751,260 @@ const handleCommand = async (command: string) => {
 
   .main-content {
     padding: 10px;
+  }
+}
+</style>
+
+<style scoped lang="scss">
+@media (min-width: 901px) {
+  .main-layout {
+    display: block;
+    min-height: 100vh;
+  }
+
+  .header {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 244px;
+    height: 100vh;
+    margin: 0;
+    padding: 12px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: 0;
+    border-right: 1px solid var(--app-border);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: none;
+    backdrop-filter: blur(18px);
+  }
+
+  .header-left {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .logo {
+    gap: 10px;
+    padding: 7px 7px 15px;
+    border-bottom: 1px solid var(--app-border);
+    border-radius: 0;
+
+    &:hover {
+      background: transparent;
+      box-shadow: none;
+      transform: none;
+    }
+  }
+
+  .brand-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    background: var(--app-surface-subtle);
+  }
+
+  .logo-text {
+    color: var(--app-text);
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+
+  .logo-subtitle {
+    color: var(--app-text-muted);
+    font-size: 10px;
+  }
+
+  .nav-wrap {
+    flex: 1;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    :deep(.el-menu--horizontal) {
+      flex-direction: column;
+      align-items: stretch;
+      border-bottom: 0;
+    }
+
+    :deep(.el-menu-item),
+    :deep(.el-sub-menu__title) {
+      justify-content: flex-start;
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      padding: 0 10px;
+      border: 1px solid transparent !important;
+      border-radius: 7px;
+      color: var(--app-text-muted);
+      line-height: 44px;
+    }
+
+    :deep(.el-menu-item > .app-icon),
+    :deep(.el-sub-menu__title > .app-icon) {
+      margin-right: 10px;
+    }
+
+    :deep(.el-menu-item:hover),
+    :deep(.el-sub-menu__title:hover) {
+      border-color: var(--app-border) !important;
+      background: var(--app-surface-subtle) !important;
+      color: var(--app-text);
+      box-shadow: none;
+    }
+
+    :deep(.el-menu-item.is-active),
+    :deep(.el-sub-menu.is-active > .el-sub-menu__title) {
+      border-color: #d7e6f6 !important;
+      background: #edf5fe !important;
+      color: var(--app-primary) !important;
+      box-shadow: inset 2px 0 0 var(--app-primary);
+    }
+  }
+
+  .header-right {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--app-border);
+
+    :deep(.el-button) {
+      width: 100%;
+      min-height: 38px;
+      margin: 0;
+    }
+  }
+
+  .credit-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+
+    .el-tag {
+      justify-content: center;
+      min-width: 0;
+      padding: 5px 7px;
+      border-radius: 5px;
+    }
+  }
+
+  .user-info {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid var(--app-border);
+    border-radius: 7px;
+    background: var(--app-surface-subtle);
+    box-shadow: none;
+
+    &:hover {
+      border-color: var(--app-border-strong);
+      background: var(--app-surface-muted);
+    }
+
+    .username {
+      flex: 1;
+      color: var(--app-text);
+    }
+  }
+
+  .main-content {
+    min-height: 100vh;
+    margin-left: 244px;
+    padding: 22px 24px;
+    background: transparent;
+  }
+}
+
+@media (max-width: 900px) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 62px;
+    margin: 0;
+    padding: 0 14px;
+    border: 0;
+    border-bottom: 1px solid var(--app-border);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: none;
+  }
+
+  .header-left {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .brand-icon {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    background: var(--app-surface-subtle);
+  }
+
+  .nav-wrap,
+  .logo-copy,
+  .credit-info,
+  .user-info .username,
+  .user-info > .el-icon {
+    display: none;
+  }
+
+  .main-content {
+    padding: 14px;
+  }
+
+  .mobile-user-section {
+    border: 1px solid #d7e6f6;
+    border-radius: 8px;
+    background: #edf5fe;
+    box-shadow: none;
+
+    .username {
+      color: var(--app-text);
+    }
+  }
+
+  .mobile-nav-menu :deep(.el-menu-item),
+  .mobile-nav-menu :deep(.el-sub-menu__title) {
+    border-radius: 7px;
   }
 }
 </style>

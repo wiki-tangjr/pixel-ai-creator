@@ -156,17 +156,17 @@ onMounted(() => {
 .membership-benefits {
   h2 {
     margin-bottom: 8px;
-    text-align: center;
-    font-size: 30px;
+    text-align: left;
+    font-size: 22px;
     font-weight: 700;
     color: #0f172a;
   }
 
   .subtitle {
-    margin-bottom: 32px;
-    text-align: center;
-    font-size: 16px;
-    color: #64748b;
+    margin-bottom: 24px;
+    text-align: left;
+    font-size: 14px;
+    color: var(--app-text-muted);
   }
 }
 
@@ -179,33 +179,33 @@ onMounted(() => {
 .benefits-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 22px;
+  gap: 16px;
 }
 
 .benefit-card {
   position: relative;
-  border-radius: 24px;
-  border: 1px solid rgba(37, 99, 235, 0.12);
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.08);
+  border-radius: var(--app-radius-md);
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow-sm);
   transition: all 0.25s ease;
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 24px 42px rgba(37, 99, 235, 0.14);
+    transform: translateY(-2px);
+    box-shadow: var(--app-shadow-md);
   }
 
   :deep(.el-card__body) {
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 30px 24px;
+    padding: 24px 20px;
   }
 
   &.recommended {
-    border-color: rgba(37, 99, 235, 0.28);
-    background: linear-gradient(180deg, rgba(239, 246, 255, 0.96), rgba(255, 255, 255, 0.86));
-    box-shadow: 0 24px 44px rgba(37, 99, 235, 0.16);
+    border-color: #dfbf73;
+    background: #fffdf7;
+    box-shadow: var(--app-shadow-sm);
   }
 }
 
@@ -214,12 +214,13 @@ onMounted(() => {
   top: 16px;
   right: 16px;
   padding: 6px 12px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 55%, #38bdf8 100%);
-  color: #fff;
+  border: 1px solid #dfbf73;
+  border-radius: 5px;
+  background: #fff4cf;
+  color: #8c6215;
   font-size: 12px;
   font-weight: 700;
-  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.18);
+  box-shadow: none;
 }
 
 .plan-header {
@@ -229,9 +230,9 @@ onMounted(() => {
   text-align: center;
 
   h3 {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     color: #0f172a;
-    font-size: 24px;
+    font-size: 21px;
     font-weight: 700;
   }
 }
@@ -243,8 +244,8 @@ onMounted(() => {
   gap: 4px;
 
   .amount {
-    color: #2563eb;
-    font-size: 38px;
+    color: var(--app-primary);
+    font-size: 32px;
     font-weight: 700;
   }
 
@@ -281,7 +282,7 @@ onMounted(() => {
 .purchase-btn {
   width: 100%;
   height: 46px;
-  border-radius: 12px;
+  border-radius: 6px;
   font-size: 16px;
   font-weight: 700;
 }

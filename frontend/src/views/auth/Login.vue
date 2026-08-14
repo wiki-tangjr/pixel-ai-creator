@@ -11,7 +11,7 @@
         <div class="login-shell">
           <section class="brand-panel">
             <div class="brand-header">
-              <div class="brand-icon">AI</div>
+              <div class="brand-icon"><AppIcon name="ai" size="lg" label="AI创作者" /></div>
               <h2>AI创作者平台</h2>
               <p class="brand-slogan">让创作更简单，让灵感更自由</p>
             </div>
@@ -163,6 +163,7 @@ import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { User, Lock } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/user'
 import { requestPasswordReset } from '@/api/auth'
+import AppIcon from '@/components/AppIcon.vue'
 
 const router = useRouter()
 const route = useRoute()

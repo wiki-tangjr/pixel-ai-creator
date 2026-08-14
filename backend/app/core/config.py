@@ -134,6 +134,20 @@ class Settings(BaseSettings):
         description="启动时自动创建数据库表"
     )
 
+    # 首次启动时创建的管理员账号。密码只从环境变量读取，避免写入镜像或源码。
+    INITIAL_ADMIN_EMAIL: str = Field(
+        default="admin@qq.com",
+        description="首次启动管理员邮箱"
+    )
+    INITIAL_ADMIN_PASSWORD: Optional[str] = Field(
+        default=None,
+        description="首次启动管理员密码；为空时不创建管理员"
+    )
+    INITIAL_ADMIN_USERNAME: str = Field(
+        default="admin",
+        description="首次启动管理员用户名"
+    )
+
 # 获取.env文件路径
 _env_file_path = get_env_file_path()
 print(f"[CONFIG] Loading environment from: {_env_file_path}")

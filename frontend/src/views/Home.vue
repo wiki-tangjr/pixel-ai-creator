@@ -44,26 +44,34 @@ const userStore = useUserStore()
 .home {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 20px;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
 }
 
 .welcome-section {
   position: relative;
   overflow: hidden;
-  padding: 42px 34px;
-  border-radius: 28px;
-  color: #fff;
+  padding: 28px 30px;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  color: var(--app-text);
   background:
-    radial-gradient(520px circle at 0% 0%, rgba(255, 255, 255, 0.2), transparent 55%),
-    linear-gradient(135deg, #1d4ed8 0%, #0f6cde 44%, #38bdf8 100%);
-  box-shadow: 0 24px 48px rgba(37, 99, 235, 0.24);
+    linear-gradient(90deg, rgba(40, 120, 212, 0.045) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(40, 120, 212, 0.045) 1px, transparent 1px),
+    linear-gradient(135deg, #ffffff, #f6f9fd);
+  background-size: 36px 36px, 36px 36px, auto;
+  box-shadow: var(--app-shadow-md);
 
   &::after {
     content: '';
     position: absolute;
-    inset: 18px;
-    border-radius: 22px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    inset: 0 auto 0 0;
+    width: 3px;
+    border: 0;
+    border-radius: 10px 0 0 10px;
+    background: linear-gradient(180deg, var(--app-primary), #74afe8 68%, #d99a22);
     pointer-events: none;
   }
 }
@@ -73,37 +81,41 @@ const userStore = useUserStore()
   z-index: 1;
 
   h1 {
-    margin-bottom: 14px;
-    font-size: 42px;
+    margin-bottom: 10px;
+    background: linear-gradient(120deg, #172033 12%, #2c75bd 62%, #74afe8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 30px;
     font-weight: 700;
-    letter-spacing: -0.04em;
+    letter-spacing: 0;
   }
 
   p {
     max-width: 720px;
-    margin: 0 0 28px;
-    font-size: 17px;
-    line-height: 1.7;
-    opacity: 0.94;
+    margin: 0 0 20px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--app-text-muted);
   }
 }
 
 .welcome-benefits {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 10px;
 }
 
 .benefit-item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-  font-size: 14px;
+  padding: 7px 10px;
+  border: 1px solid #dbe7f4;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #42526a;
+  font-size: 13px;
 }
 
 @media (max-width: 768px) {
@@ -112,13 +124,13 @@ const userStore = useUserStore()
   }
 
   .welcome-section {
-    padding: 28px 22px;
-    border-radius: 22px;
+    padding: 24px 20px;
+    border-radius: 8px;
   }
 
   .welcome-content {
     h1 {
-      font-size: 30px;
+      font-size: 26px;
     }
 
     p {

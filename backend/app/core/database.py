@@ -154,6 +154,29 @@ def _init_base_data() -> None:
                 db.add(platform)
             db.commit()
             logger.info(f"成功初始化 {len(platforms)} 个平台配置")
+
+        # 5. 首次启动创建管理员账号。已有管理员时跳过，避免重启覆盖密码。
+        if settings.INITIAL_ADMIN_PASSWORD:
+            from app.models.user import User, UserRole, UserStatus
+            from app.core.security import get_password_hash
+
+            existing_admin = db.query(User).filter(User.role == UserRole.ADMIN).first()
+            if existing_admin:
+                logger.info(f"管理员用户已存在（{existing_admin.email}），跳过首次账号创建")
+            else:
+                admin_user = User(
+                    username=settings.INITIAL_ADMIN_USERNAME,
+                    email=settings.INITIAL_ADMIN_EMAIL,
+                    password_hash=get_password_hash(settings.INITIAL_ADMIN_PASSWORD),
+                    nickname="管理员",
+                    role=UserRole.ADMIN,
+                    status=UserStatus.ACTIVE,
+                    credits=10000,
+                    daily_quota=999999,
+                )
+                db.add(admin_user)
+                db.commit()
+                logger.info(f"首次管理员账号创建成功：{settings.INITIAL_ADMIN_EMAIL}")
         
         logger.info("基础数据初始化完成")
         
@@ -170,6 +193,7 @@ def _get_system_templates():
         {
             "name": "简约黑白",
             "description": "干净专业的黑白配色，适合通用场景",
+            "platform": "wechat",
             "is_system": True,
             "is_public": True,
             "styles": {
@@ -183,6 +207,7 @@ def _get_system_templates():
         {
             "name": "微信绿",
             "description": "微信公众号原生风格，绿色主题",
+            "platform": "wechat",
             "is_system": True,
             "is_public": True,
             "styles": {
@@ -196,6 +221,7 @@ def _get_system_templates():
         {
             "name": "科技蓝",
             "description": "科技感蓝色主题，适合技术文章",
+            "platform": "wechat",
             "is_system": True,
             "is_public": True,
             "styles": {
@@ -209,6 +235,7 @@ def _get_system_templates():
         {
             "name": "暖橙活力",
             "description": "活力橙色主题，适合营销推广",
+            "platform": "wechat",
             "is_system": True,
             "is_public": True,
             "styles": {
@@ -222,6 +249,7 @@ def _get_system_templates():
         {
             "name": "文艺紫",
             "description": "优雅紫色主题，适合文化艺术",
+            "platform": "wechat",
             "is_system": True,
             "is_public": True,
             "styles": {

@@ -4,7 +4,7 @@
       <el-col :xs="24" :sm="12" :md="8">
         <el-card class="status-card credit-card">
           <div class="card-header">
-            <el-icon class="card-icon"><Coin /></el-icon>
+            <span class="card-icon"><AppIcon name="credits" /></span>
             <span class="card-title">我的积分</span>
           </div>
           <div class="card-content">
@@ -16,7 +16,7 @@
       <el-col :xs="24" :sm="12" :md="8">
         <el-card class="status-card member-card">
           <div class="card-header">
-            <el-icon class="card-icon"><Trophy /></el-icon>
+            <span class="card-icon"><AppIcon name="success" /></span>
             <span class="card-title">会员状态</span>
           </div>
           <div class="card-content">
@@ -36,7 +36,7 @@
       <el-col :xs="24" :sm="24" :md="8">
         <el-card class="status-card activity-card">
           <div class="card-header">
-            <el-icon class="card-icon"><Present /></el-icon>
+            <span class="card-icon"><AppIcon name="activity" /></span>
             <span class="card-title">限时优惠</span>
           </div>
           <div class="card-content">
@@ -50,9 +50,9 @@
 </template>
 
 <script setup lang="ts">
-import { Coin, Present, Trophy } from '@element-plus/icons-vue'
 import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/user'
+import AppIcon from '@/components/AppIcon.vue'
 
 const router = useRouter()
 const userStore = useUserStore()
@@ -75,16 +75,16 @@ const formatDate = (date: string | undefined) => {
 .user-status-section {
   .status-card {
     height: 100%;
-    border-radius: 22px;
-    border: 1px solid rgba(37, 99, 235, 0.12);
-    background: rgba(255, 255, 255, 0.82);
-    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
-    backdrop-filter: blur(14px);
+    border-radius: var(--app-radius-md);
+    border: 1px solid var(--app-border);
+    background: var(--app-surface);
+    box-shadow: var(--app-shadow-sm);
     transition: all 0.25s ease;
 
     &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 22px 40px rgba(37, 99, 235, 0.12);
+      transform: translateY(-2px);
+      border-color: var(--app-border-strong);
+      box-shadow: var(--app-shadow-md);
     }
 
     :deep(.el-card__body) {
@@ -105,14 +105,14 @@ const formatDate = (date: string | undefined) => {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 12px;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(56, 189, 248, 0.16));
-    color: #2563eb;
+    border: 1px solid var(--app-border);
+    border-radius: 7px;
+    background: var(--app-surface-subtle);
     font-size: 18px;
   }
 
   .card-title {
-    color: #64748b;
+    color: var(--app-text-muted);
     font-size: 14px;
     font-weight: 600;
   }
@@ -126,7 +126,7 @@ const formatDate = (date: string | undefined) => {
   .main-value {
     font-size: 34px;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--app-text);
   }
 
   .member-badge {
@@ -145,9 +145,10 @@ const formatDate = (date: string | undefined) => {
     &.basic,
     &.pro,
     &.vip {
-      background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 50%, #38bdf8 100%);
-      color: #fff;
-      box-shadow: 0 12px 22px rgba(37, 99, 235, 0.16);
+      border: 1px solid #cfe2f7;
+      background: var(--app-primary-soft);
+      color: var(--app-primary-hover);
+      box-shadow: none;
     }
   }
 
@@ -157,7 +158,7 @@ const formatDate = (date: string | undefined) => {
   }
 
   .activity-text {
-    color: #0f172a;
+    color: var(--app-text);
     font-size: 14px;
     font-weight: 600;
   }

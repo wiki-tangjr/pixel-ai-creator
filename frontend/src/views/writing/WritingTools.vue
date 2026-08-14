@@ -33,7 +33,7 @@
         >
           <div class="badge">最近</div>
           <div class="tool-icon" :style="{ '--tool-color': tool.color }">
-            <el-icon :size="30"><component :is="tool.icon" /></el-icon>
+            <AppIcon :name="tool.icon" size="lg" />
           </div>
           <h3>{{ tool.name }}</h3>
           <p>{{ tool.description }}</p>
@@ -60,7 +60,7 @@
         >
           <div v-if="tool.isHot" class="badge hot">热门</div>
           <div class="tool-icon" :style="{ '--tool-color': tool.color }">
-            <el-icon :size="30"><component :is="tool.icon" /></el-icon>
+            <AppIcon :name="tool.icon" size="lg" />
           </div>
           <h3>{{ tool.name }}</h3>
           <p>{{ tool.description }}</p>
@@ -85,23 +85,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import {
-  Briefcase,
-  ChatDotRound,
-  Connection,
-  DataAnalysis,
-  Document,
-  Edit,
-  Notebook,
-  Promotion,
-  Reading,
-  RefreshRight,
-  Tickets,
-  TrendCharts,
-  User,
-  VideoCamera,
-} from '@element-plus/icons-vue'
 import HotspotPanel from '@/components/hotspot/HotspotPanel.vue'
+import AppIcon from '@/components/AppIcon.vue'
 
 const router = useRouter()
 const activeCategory = ref('all')
@@ -119,7 +104,7 @@ const writingTools = [
     type: 'wechat_article',
     name: '公众号文章',
     description: '适合公众号长文、观点稿和专题内容，兼顾结构和可读性。',
-    icon: Document,
+    icon: 'library',
     color: '#07C160',
     tags: ['自媒体', '长文'],
     category: 'social',
@@ -130,7 +115,7 @@ const writingTools = [
     type: 'xiaohongshu_note',
     name: '小红书笔记',
     description: '生成标题、正文和标签，适合种草、攻略与生活方式内容。',
-    icon: ChatDotRound,
+    icon: 'ai',
     color: '#FF2442',
     tags: ['种草', '短文'],
     category: 'social',
@@ -141,7 +126,7 @@ const writingTools = [
     type: 'official_document',
     name: '公文写作',
     description: '适合通知、报告、函件等正式文稿，强调规范表达。',
-    icon: Notebook,
+    icon: 'template',
     color: '#409EFF',
     tags: ['正式', '规范'],
     category: 'professional',
@@ -152,7 +137,7 @@ const writingTools = [
     type: 'academic_paper',
     name: '论文写作',
     description: '支持摘要、章节结构和研究型表达，适合学术类内容。',
-    icon: Reading,
+    icon: 'library',
     color: '#E6A23C',
     tags: ['学术', '专业'],
     category: 'professional',
@@ -163,7 +148,7 @@ const writingTools = [
     type: 'marketing_copy',
     name: '营销文案',
     description: '适配广告、活动和品牌推广场景，突出转化和节奏。',
-    icon: Promotion,
+    icon: 'activity',
     color: '#F56C6C',
     tags: ['营销', '转化'],
     category: 'professional',
@@ -174,7 +159,7 @@ const writingTools = [
     type: 'news_article',
     name: '新闻软文',
     description: '适合品牌稿、活动报道和新闻型传播内容。',
-    icon: Tickets,
+    icon: 'template',
     color: '#909399',
     tags: ['新闻', '传播'],
     category: 'professional',
@@ -185,7 +170,7 @@ const writingTools = [
     type: 'video_script',
     name: '短视频脚本',
     description: '生成分镜、口播和镜头节奏，适合短视频内容策划。',
-    icon: VideoCamera,
+    icon: 'ai-video',
     color: '#67C23A',
     tags: ['视频', '脚本'],
     category: 'social',
@@ -196,7 +181,7 @@ const writingTools = [
     type: 'story_novel',
     name: '故事小说',
     description: '适合故事设定、情节推进和角色对白创作。',
-    icon: Edit,
+    icon: 'ai',
     color: '#9C27B0',
     tags: ['创意', '文学'],
     category: 'creative',
@@ -207,7 +192,7 @@ const writingTools = [
     type: 'business_plan',
     name: '商业计划书',
     description: '适合商业方案、路演材料和项目推进文档。',
-    icon: Briefcase,
+    icon: 'dashboard',
     color: '#FF9800',
     tags: ['商业', '专业'],
     category: 'professional',
@@ -218,7 +203,7 @@ const writingTools = [
     type: 'work_report',
     name: '工作报告',
     description: '用于工作总结、周报、月报和述职内容梳理。',
-    icon: DataAnalysis,
+    icon: 'usage',
     color: '#00BCD4',
     tags: ['职场', '总结'],
     category: 'professional',
@@ -229,7 +214,7 @@ const writingTools = [
     type: 'resume',
     name: '简历求职',
     description: '用于简历、自我介绍和求职材料优化。',
-    icon: User,
+    icon: 'dashboard',
     color: '#4CAF50',
     tags: ['求职', '简历'],
     category: 'professional',
@@ -240,7 +225,7 @@ const writingTools = [
     type: 'content_rewrite',
     name: '内容改写',
     description: '支持改写、扩写、压缩和风格调整。',
-    icon: RefreshRight,
+    icon: 'activity',
     color: '#795548',
     tags: ['改写', '优化'],
     category: 'optimization',
@@ -251,7 +236,7 @@ const writingTools = [
     type: 'translation',
     name: '多语翻译',
     description: '适合跨语言内容转换和语义优化。',
-    icon: Connection,
+    icon: 'ai',
     color: '#3F51B5',
     tags: ['翻译', '多语'],
     category: 'optimization',
@@ -262,7 +247,7 @@ const writingTools = [
     type: 'viral_analyze',
     name: '爆款分析',
     description: '深度拆解爆款文章的成功要素，提取写作技巧和爆款元素。',
-    icon: DataAnalysis,
+    icon: 'usage',
     color: '#9C27B0',
     tags: ['爆款', '分析'],
     category: 'creative',
@@ -273,7 +258,7 @@ const writingTools = [
     type: 'viral_imitate',
     name: '爆款模仿',
     description: '参考爆款文章风格，围绕新主题生成类似风格内容。',
-    icon: TrendCharts,
+    icon: 'activity',
     color: '#E91E63',
     tags: ['爆款', '模仿'],
     category: 'creative',
@@ -335,20 +320,25 @@ const clearRecent = () => {
 .page-hero {
   position: relative;
   overflow: hidden;
-  padding: 34px 30px;
-  border-radius: 28px;
+  padding: 26px 24px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-md);
   background:
-    radial-gradient(520px circle at 0% 0%, rgba(255, 255, 255, 0.18), transparent 55%),
-    linear-gradient(135deg, #1d4ed8 0%, #0f6cde 44%, #38bdf8 100%);
-  color: #fff;
-  box-shadow: 0 24px 48px rgba(37, 99, 235, 0.22);
+    linear-gradient(90deg, rgba(40, 120, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(40, 120, 212, 0.04) 1px, transparent 1px),
+    var(--app-surface);
+  background-size: 32px 32px;
+  color: var(--app-text);
+  box-shadow: var(--app-shadow-sm);
 
   &::after {
     content: '';
     position: absolute;
-    inset: 16px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    inset: 0 auto 0 0;
+    width: 3px;
+    border: 0;
+    border-radius: var(--app-radius-md) 0 0 var(--app-radius-md);
+    background: linear-gradient(180deg, var(--app-primary), #78afe4 70%, var(--app-warning));
     pointer-events: none;
   }
 
@@ -363,7 +353,7 @@ const clearRecent = () => {
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    opacity: 0.8;
+    color: var(--app-primary);
   }
 
   h1 {
@@ -377,7 +367,7 @@ const clearRecent = () => {
     margin: 0;
     font-size: 15px;
     line-height: 1.7;
-    opacity: 0.92;
+    color: var(--app-text-muted);
   }
 }
 
@@ -390,8 +380,9 @@ const clearRecent = () => {
 
   :deep(.el-segmented) {
     padding: 4px;
-    border-radius: 14px;
-    background: rgba(241, 245, 249, 0.9);
+      border: 1px solid var(--app-border);
+      border-radius: 7px;
+      background: var(--app-surface-subtle);
 
     .el-segmented__group {
       .el-segmented__item {
@@ -422,11 +413,11 @@ const clearRecent = () => {
   h3 {
     margin: 0;
     font-size: 24px;
-    color: #0f172a;
+    color: var(--app-text);
   }
 
   .count {
-    color: #64748b;
+    color: var(--app-text-muted);
     font-size: 14px;
     font-weight: 600;
   }
@@ -434,7 +425,7 @@ const clearRecent = () => {
 
 .section-kicker {
   margin-bottom: 6px;
-  color: #2563eb;
+  color: var(--app-primary);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -450,26 +441,25 @@ const clearRecent = () => {
 .tool-card {
   position: relative;
   cursor: pointer;
-  border-radius: 24px;
-  border: 1px solid rgba(37, 99, 235, 0.12);
-  background: rgba(255, 255, 255, 0.82);
-  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
-  backdrop-filter: blur(14px);
+  border-radius: var(--app-radius-md);
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  box-shadow: var(--app-shadow-sm);
   transition: all 0.25s ease;
 
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 24px 42px rgba(37, 99, 235, 0.14);
-    border-color: rgba(37, 99, 235, 0.2);
+    transform: translateY(-2px);
+    box-shadow: var(--app-shadow-md);
+    border-color: var(--app-border-strong);
   }
 
   &.hot-tool {
-    background: linear-gradient(180deg, rgba(255, 251, 235, 0.9), rgba(255, 255, 255, 0.88));
-    border-color: rgba(245, 158, 11, 0.22);
+    background: #fffdf7;
+    border-color: #ead59e;
   }
 
   &.recent-card {
-    background: linear-gradient(180deg, rgba(239, 246, 255, 0.92), rgba(255, 255, 255, 0.88));
+    background: #f9fbfe;
   }
 
   :deep(.el-card__body) {
@@ -482,16 +472,18 @@ const clearRecent = () => {
     top: 14px;
     right: 14px;
     padding: 5px 10px;
-    border-radius: 999px;
-    background: rgba(148, 163, 184, 0.14);
-    color: #475569;
+      border: 1px solid var(--app-border);
+      border-radius: 5px;
+      background: var(--app-surface-muted);
+      color: var(--app-text-muted);
     font-size: 12px;
     font-weight: 700;
 
     &.hot {
-      background: linear-gradient(135deg, #f59e0b, #fbbf24);
-      color: #fff;
-      box-shadow: 0 10px 18px rgba(245, 158, 11, 0.22);
+      border-color: #dfbf73;
+      background: #fff4cf;
+      color: #8c6215;
+      box-shadow: none;
     }
   }
 
@@ -502,23 +494,23 @@ const clearRecent = () => {
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 18px;
-    color: var(--tool-color);
-    background: color-mix(in srgb, var(--tool-color) 14%, #ffffff);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    border: 1px solid var(--app-border);
+    border-radius: 8px;
+    background: var(--app-surface-subtle);
+    box-shadow: none;
   }
 
   h3 {
     margin-bottom: 8px;
     font-size: 17px;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--app-text);
   }
 
   p {
     min-height: 44px;
     margin-bottom: 14px;
-    color: #64748b;
+    color: var(--app-text-muted);
     font-size: 14px;
     line-height: 1.6;
   }

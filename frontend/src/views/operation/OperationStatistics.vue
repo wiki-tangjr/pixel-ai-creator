@@ -22,9 +22,7 @@
       <el-col :span="6">
         <el-card class="metric-card">
           <div class="metric-icon revenue">
-            <el-icon>
-              <Money/>
-            </el-icon>
+            <AppIcon name="credits" size="lg" />
           </div>
           <div class="metric-content">
             <div class="metric-label">总收入</div>
@@ -44,9 +42,7 @@
       <el-col :span="6">
         <el-card class="metric-card">
           <div class="metric-icon users">
-            <el-icon>
-              <User/>
-            </el-icon>
+            <AppIcon name="dashboard" size="lg" />
           </div>
           <div class="metric-content">
             <div class="metric-label">新增用户</div>
@@ -66,9 +62,7 @@
       <el-col :span="6">
         <el-card class="metric-card">
           <div class="metric-icon members">
-            <el-icon>
-              <Stamp/>
-            </el-icon>
+            <AppIcon name="success" size="lg" />
           </div>
           <div class="metric-content">
             <div class="metric-label">会员数</div>
@@ -88,9 +82,7 @@
       <el-col :span="6">
         <el-card class="metric-card">
           <div class="metric-icon creations">
-            <el-icon>
-              <Document/>
-            </el-icon>
+            <AppIcon name="library" size="lg" />
           </div>
           <div class="metric-content">
             <div class="metric-label">创作数</div>
@@ -204,9 +196,10 @@
 <script setup lang="ts">
 import {ref, onMounted} from 'vue'
 import {ElMessage} from 'element-plus'
-import {Money, User, Stamp, Document, CaretTop, CaretBottom, Download} from '@element-plus/icons-vue'
+import {CaretTop, CaretBottom, Download} from '@element-plus/icons-vue'
 import * as echarts from 'echarts'
 import {getOperationStatistics} from '@/api/operation'
+import AppIcon from '@/components/AppIcon.vue'
 
 const dateRange = ref<[Date, Date]>([
   new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
@@ -381,31 +374,27 @@ onMounted(() => {
     .metric-icon {
       width: 60px;
       height: 60px;
-      border-radius: 12px;
+      border: 1px solid var(--app-border);
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-right: 15px;
 
-      .el-icon {
-        font-size: 30px;
-        color: white;
-      }
-
       &.revenue {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: #fff8e5;
       }
 
       &.users {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        background: #eef5fc;
       }
 
       &.members {
-        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        background: #edf9f3;
       }
 
       &.creations {
-        background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        background: #f3effc;
       }
     }
 

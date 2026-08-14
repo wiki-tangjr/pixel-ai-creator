@@ -7,7 +7,7 @@
         <el-card>
           <template #header>
             <div class="card-header">
-              <span>AI 图片生成</span>
+              <span class="title-with-icon"><AppIcon name="ai-image" />AI 图片生成</span>
               <el-button type="primary" :loading="generating" @click="handleGenerate">
                 <el-icon><VideoPlay /></el-icon>
                 生成
@@ -78,7 +78,7 @@
         <el-card>
           <template #header>
             <div class="card-header">
-              <span>生成结果</span>
+              <span class="title-with-icon"><AppIcon name="success" />生成结果</span>
               <el-button v-if="images.length" type="primary" link @click="downloadAll">
                 <el-icon><Download /></el-icon>
                 下载全部
@@ -122,7 +122,7 @@
     <div class="gallery-section">
       <div class="gallery-header" @click="toggleGallery">
         <span>
-          <el-icon><Picture /></el-icon>
+          <AppIcon name="library" size="sm" />
           我的图库
           <el-tag size="small" type="info">{{ galleryImages.length }}</el-tag>
         </span>
@@ -178,7 +178,8 @@
 <script setup lang="ts">
 import { reactive, ref, onMounted, onUnmounted } from 'vue'
 import { ElMessage } from 'element-plus'
-import { Loading, VideoPlay, Download, Picture, ArrowDown } from '@element-plus/icons-vue'
+import { Loading, VideoPlay, Download, ArrowDown } from '@element-plus/icons-vue'
+import AppIcon from '@/components/AppIcon.vue'
 import request from '@/api/request'
 import { getAIModels } from '@/api/models'
 import type { AIModel } from '@/types'
@@ -414,6 +415,12 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.title-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .model-hint {

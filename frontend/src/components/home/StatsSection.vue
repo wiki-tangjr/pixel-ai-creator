@@ -5,7 +5,7 @@
         <el-card class="stat-card stat-card-primary">
           <el-statistic title="总创作数" :value="stats.totalCreations">
             <template #prefix>
-              <el-icon><Document /></el-icon>
+              <AppIcon name="library" />
             </template>
           </el-statistic>
         </el-card>
@@ -14,7 +14,7 @@
         <el-card class="stat-card stat-card-success">
           <el-statistic title="今日创作" :value="stats.todayCreations">
             <template #prefix>
-              <el-icon><Calendar /></el-icon>
+              <AppIcon name="activity" />
             </template>
           </el-statistic>
         </el-card>
@@ -23,7 +23,7 @@
         <el-card class="stat-card stat-card-warning">
           <el-statistic title="已发布" :value="stats.published">
             <template #prefix>
-              <el-icon><Upload /></el-icon>
+              <AppIcon name="success" />
             </template>
           </el-statistic>
         </el-card>
@@ -32,7 +32,7 @@
         <el-card class="stat-card stat-card-purple">
           <el-statistic title="绑定平台" :value="stats.platforms">
             <template #prefix>
-              <el-icon><Link /></el-icon>
+              <AppIcon name="plug" />
             </template>
           </el-statistic>
         </el-card>
@@ -43,7 +43,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { Calendar, Document, Link, Upload } from '@element-plus/icons-vue'
+import AppIcon from '@/components/AppIcon.vue'
 import { getCreations } from '@/api/creations'
 import { getDashboardStatistics } from '@/api/operation'
 import { getPlatformAccounts, getPublishHistory } from '@/api/publish'
@@ -97,40 +97,39 @@ onMounted(() => {
 
   .stat-card {
     overflow: hidden;
-    border-radius: 22px;
-    border: 1px solid rgba(37, 99, 235, 0.12);
-    background: rgba(255, 255, 255, 0.82);
-    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
-    backdrop-filter: blur(14px);
+    border-radius: var(--app-radius-md);
+    border: 1px solid var(--app-border);
+    background: var(--app-surface);
+    box-shadow: var(--app-shadow-sm);
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 
     &::before {
       content: '';
       display: block;
-      height: 4px;
-      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      height: 3px;
+      background: var(--app-primary);
     }
 
     &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 22px 40px rgba(37, 99, 235, 0.12);
-      border-color: rgba(37, 99, 235, 0.2);
+      transform: translateY(-2px);
+      box-shadow: var(--app-shadow-md);
+      border-color: var(--app-border-strong);
     }
 
     :deep(.el-card__body) {
-      padding: 22px 20px;
+      padding: 18px;
     }
 
     :deep(.el-statistic__head) {
-      margin-bottom: 12px;
-      color: #64748b;
-      font-size: 14px;
+      margin-bottom: 9px;
+      color: var(--app-text-muted);
+      font-size: 13px;
       font-weight: 600;
     }
 
     :deep(.el-statistic__content) {
-      color: #0f172a;
-      font-size: 32px;
+      color: var(--app-text);
+      font-size: 28px;
       font-weight: 700;
 
       .el-icon {
@@ -141,15 +140,15 @@ onMounted(() => {
   }
 
   .stat-card-success::before {
-    background: linear-gradient(90deg, #0f9f6e, #34d399);
+    background: var(--app-success);
   }
 
   .stat-card-warning::before {
-    background: linear-gradient(90deg, #f59e0b, #fcd34d);
+    background: var(--app-warning);
   }
 
   .stat-card-purple::before {
-    background: linear-gradient(90deg, #2563eb, #7dd3fc);
+    background: #7c6ad7;
   }
 }
 

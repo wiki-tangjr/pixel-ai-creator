@@ -506,21 +506,24 @@ def step_init_admin_user():
     from app.core.database import SessionLocal
     from app.models.user import User, UserRole, UserStatus
     from app.core.security import get_password_hash
+    from app.core.config import settings
 
     db = SessionLocal()
     try:
+        if not settings.INITIAL_ADMIN_PASSWORD:
+            logger.error("未配置 INITIAL_ADMIN_PASSWORD，无法创建初始管理员")
+            return
+
         # 检查 admin 用户是否已存在
-        existing_admin = db.query(User).filter(
-            (User.username == "admin") | (User.role == UserRole.ADMIN)
-        ).first()
+        existing_admin = db.query(User).filter(User.role == UserRole.ADMIN).first()
 
         if existing_admin:
             logger.info(f"  管理员用户已存在: {existing_admin.username}，跳过")
         else:
             admin_user = User(
-                username="admin",
-                email="admin@ai-creator.com",
-                password_hash=get_password_hash("Admin@123456"),
+                username=settings.INITIAL_ADMIN_USERNAME,
+                email=settings.INITIAL_ADMIN_EMAIL,
+                password_hash=get_password_hash(settings.INITIAL_ADMIN_PASSWORD),
                 nickname="管理员",
                 role=UserRole.ADMIN,
                 status=UserStatus.ACTIVE,
@@ -530,9 +533,9 @@ def step_init_admin_user():
             db.add(admin_user)
             db.commit()
             logger.success("  管理员用户创建成功")
-            logger.info("    用户名: admin")
-            logger.info("    密码: Admin@123456")
-            logger.info("    邮箱: admin@ai-creator.com")
+            logger.info(f"    用户名: {settings.INITIAL_ADMIN_USERNAME}")
+            logger.info("    密码: 已从初始化配置读取")
+            logger.info(f"    邮箱: {settings.INITIAL_ADMIN_EMAIL}")
             logger.info("    积分: 10000")
             logger.warning("    ⚠️  请登录后立即修改密码！")
 

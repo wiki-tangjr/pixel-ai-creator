@@ -1,0 +1,80 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: local-root-password
+      MYSQL_DATABASE: ai_creator
+      MYSQL_USER: ai_creator
+      MYSQL_PASSWORD: local-db-password
+    volumes:
+      - mysql_local_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-plocal-root-password"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "local-redis-password"]
+    volumes:
+      - redis_local_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "local-redis-password", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: mysql+pymysql://ai_creator:local-db-password@mysql:3306/ai_creator
+      REDIS_URL: redis://redis:6379/0
+      REDIS_PASSWORD: local-redis-password
+      CELERY_BROKER_URL: redis://:local-redis-password@redis:6379/1
+      CELERY_RESULT_BACKEND: redis://:local-redis-password@redis:6379/2
+      SECRET_KEY: local-preview-secret-key-change-before-production
+      OAUTH_ENCRYPTION_KEY: Jv1mRuUFq-U4n8wq0g_6uQsZTMmEsHlvab1eg2bYISQ=
+      INITIAL_ADMIN_EMAIL: admin@qq.com
+      INITIAL_ADMIN_USERNAME: admin
+      INITIAL_ADMIN_PASSWORD: ${INITIAL_ADMIN_PASSWORD:-}
+      DEBUG: "true"
+      AUTO_CREATE_TABLES: "true"
+    volumes:
+      - uploads_local_data:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.nginx
+    ports:
+      - "8088:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mysql_local_data:
+  redis_local_data:
+  uploads_local_data:
