@@ -1,134 +1,110 @@
 # AI Creator Platform
 
-[中文](README.md) | English
+A multimodal content-creation application that brings AI-assisted writing, image and video generation, and presentation workflows together. The repository includes a FastAPI backend, a Vue frontend, and Docker Compose deployment configurations.
 
-A powerful AI content creation platform with AI writing, image generation, video generation, PPT generation tools, and one-click multi-platform publishing.
+> This repository extends and adapts an open-source AI creator project. See the included `LICENSE` and relevant source-file notices for upstream license and attribution requirements.
 
-![Login Page](assert/login.png)
+## Features
 
-## ✨ Features
+- **AI writing** for articles, social posts, business documents, papers, and marketing copy.
+- **Image creation** with text-to-image generation, variations, and AI editing.
+- **Video creation** from text or images, with AI voice-over workflows.
+- **Presentation creation** with topic and outline generation and online editing.
+- **Multiple model providers**, including OpenAI, Claude, Qwen, Ernie Bot, and Zhipu AI.
+- **Publishing workflows** for supported content platforms.
+- **Accounts and usage management** with credits and membership features.
 
-- **14 Professional Writing Tools**: WeChat articles, Xiaohongshu notes, official documents, papers, marketing copy, etc.
-- **Image Generation**: Text-to-image, image variants, AI editing
-- **Video Generation**: Text-to-video, image-to-video, AI dubbing
-- **PPT Generation**: Theme generation, outline generation, online editing
-- **One-Click Publishing**: WeChat, Xiaohongshu, Douyin, Kuaishou, Toutiao
-- **Multi-Model Support**: OpenAI, Claude, Qwen, Ernie Bot, Zhipu AI
-- **Credits & Membership System**: Flexible billing options
+## Technology
 
-## 🚀 Quick Start
+| Layer | Technologies |
+| --- | --- |
+| Backend | Python, FastAPI, SQLAlchemy, MySQL, Redis, JWT |
+| Frontend | Vue 3, TypeScript, Vite, Element Plus, Pinia |
+| Deployment | Docker Compose |
 
-### Requirements
+## Repository layout
+
+```text
+.
+├── backend/       # FastAPI service, API, models, and business logic
+├── frontend/      # Vue application
+├── docs/          # Feature, API, deployment, and database documentation
+├── assert/        # Project assets
+├── docker-compose.yml
+└── docker-compose.full.yml
+```
+
+## Local development
+
+### Prerequisites
 
 - Python 3.13+
 - Node.js 22+
 - MySQL 8.0+
 - Redis 6.0+
 
-### Local Development
+### Clone the repository
 
 ```bash
-# Clone the repository
-git clone https://github.com/gongxings/ai-creator.git
-cd ai-creator
+git clone https://github.com/wiki-tangjr/pixel-ai-creator.git
+cd pixel-ai-creator
+```
 
-# Backend
+### Start the backend
+
+```bash
 cd backend
 pip install -r requirements.txt
-cp .env.example .env  # Edit configuration
+cp ../.env.example ../.env
 python -m uvicorn app.main:app --reload
+```
 
-# Frontend
+### Start the frontend
+
+Run in a separate terminal:
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Access: Frontend http://localhost:5173 | Backend http://localhost:8000/docs
+The frontend is available at `http://localhost:5173`; the API documentation is at `http://localhost:8000/docs`.
 
-### Docker Deployment
+## Docker deployment
 
-**Option 1: External Database (Recommended for Production)**
-
-```bash
-cp .env.example .env
-# Edit .env, configure DATABASE_URL and REDIS_URL
-docker-compose up -d --build
-```
-
-**Option 2: Full Deployment (with MySQL + Redis)**
+For an existing MySQL and Redis instance:
 
 ```bash
 cp .env.example .env
-docker-compose -f docker-compose.full.yml up -d --build
+# Set database, Redis, JWT, and model-provider configuration
+docker compose up -d --build
 ```
 
-The application automatically creates 22 database tables and initializes base data on startup.
-
-## 🏗️ Tech Stack
-
-| Backend | Frontend |
-|---------|----------|
-| FastAPI | Vue 3 + TypeScript |
-| SQLAlchemy + MySQL | Element Plus |
-| Redis | Pinia |
-| JWT Auth | Vite |
-
-## 📁 Project Structure
-
-```
-ai-creator/
-├── backend/          # FastAPI backend
-│   ├── app/
-│   │   ├── api/      # API routes
-│   │   ├── models/   # Database models
-│   │   ├── schemas/  # Pydantic models
-│   │   └── services/ # Business logic
-│   └── requirements.txt
-├── frontend/         # Vue frontend
-│   ├── src/
-│   │   ├── api/      # API interfaces
-│   │   ├── views/    # Page components
-│   │   └── store/    # State management
-│   └── package.json
-├── docker-compose.yml
-└── docker-compose.full.yml
-```
-
-## ⚙️ Configuration
-
-Core environment variables (`.env`):
+To start MySQL and Redis locally with the application:
 
 ```bash
-# Database
-DATABASE_URL=mysql+pymysql://user:pass@localhost:3306/ai_creator
-
-# Redis
-REDIS_URL=redis://localhost:6379/0
-
-# JWT
-SECRET_KEY=your-secret-key
-
-# AI API Keys
-OPENAI_API_KEY=sk-xxx
-ANTHROPIC_API_KEY=sk-ant-xxx
+cp .env.example .env
+docker compose -f docker-compose.full.yml up -d --build
 ```
 
-## 📚 Documentation
+See [Baota deployment guide](DEPLOY_BAOTA.md) and the documentation in `docs/` for additional details.
+
+## Configuration
+
+Copy `.env.example` to `.env` and configure database, Redis, JWT, and model-provider settings. `deploy.env.example` contains deployment-related examples. Use your own credentials and keep real secrets out of the repository.
+
+## Development notes
+
+The repository includes project conventions in `.clinerules`, implementation tracking in `TRACKING_IMPLEMENTATION.md`, and a work summary in `WORK_SUMMARY.md`.
+
+## Documentation
 
 - [Features](docs/FEATURES.md)
-- [API Reference](docs/API_REFERENCE.md)
-- [Deployment Guide](docs/DEPLOYMENT.md)
-- [Database Design](docs/DATABASE.md)
+- [API reference](docs/API_REFERENCE.md)
+- [Deployment guide](docs/DEPLOYMENT.md)
+- [Database design](docs/DATABASE.md)
 
-## 🤝 Contributing
+## License
 
-Issues and Pull Requests are welcome!
-
-## 📄 License
-
-[MIT License](LICENSE)
-
----
-
-⭐ If this project helps you, please give it a Star!
+See [LICENSE](LICENSE). Review the license requirements for upstream code and bundled assets before using, modifying, or redistributing them.
