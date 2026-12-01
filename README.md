@@ -1,26 +1,40 @@
 # AI 创作者平台
 
-[English](README_EN.md) | 简体中文
+一个面向内容创作场景的多模态 AI 应用，提供从文本构思到图片、视频和演示文稿生成的工作流。仓库包含 FastAPI 后端、Vue 前端及 Docker 部署配置。
 
-## 📸 界面展示
+> 本项目基于开源 AI 创作平台进行功能扩展与部署适配。上游项目的许可与版权声明以仓库中的 [LICENSE](LICENSE) 及相关源文件为准。
 
-![登录页面](https://biyebang.com.cn/upload/image-DHza.png)
+## 功能概览
 
-**🌐 线上地址：http://ai-creator.biyebang.com.cn**
+- **AI 写作**：面向公众号、小红书、公文、论文和营销文案等场景的写作工具。
+- **图片创作**：文本生成图片、图片变体和 AI 图片编辑。
+- **视频创作**：文本或图片生成视频，并支持 AI 配音相关工作流。
+- **演示文稿**：生成主题与大纲，并提供在线编辑能力。
+- **多模型接入**：支持 OpenAI、Claude、通义千问、文心一言和智谱 AI 等模型服务。
+- **内容发布**：提供面向多个内容平台的发布流程。
+- **用户与计费**：积分、会员及相应的使用管理能力。
 
-一个功能强大的AI创作平台，提供AI写作、图片生成、视频生成、PPT生成等创作工具，并支持一键发布到多个平台。正在持续迭代。。。。。
+## 技术栈
 
-## ✨ 核心特性
+| 层级 | 技术 |
+| --- | --- |
+| 后端 | Python、FastAPI、SQLAlchemy、MySQL、Redis、JWT |
+| 前端 | Vue 3、TypeScript、Vite、Element Plus、Pinia |
+| 部署 | Docker Compose |
 
-- **14个专业写作工具**：公众号文章、小红书笔记、公文、论文、营销文案等
-- **图片生成**：文本生成图片、图片变体、AI编辑
-- **视频生成**：文本转视频、图片转视频、AI配音
-- **PPT生成**：主题生成、大纲生成、在线编辑
-- **一键发布**：微信公众号、小红书、抖音、快手、今日头条
-- **多模型支持**：OpenAI、Claude、通义千问、文心一言、智谱AI
-- **积分会员系统**：灵活的计费方式
+## 项目结构
 
-## 🚀 快速开始
+```text
+.
+├── backend/       # FastAPI 服务、API、数据模型与业务逻辑
+├── frontend/      # Vue 前端应用
+├── docs/          # 功能、API、部署及数据库文档
+├── assert/        # 项目资源
+├── docker-compose.yml
+└── docker-compose.full.yml
+```
+
+## 本地开发
 
 ### 环境要求
 
@@ -29,116 +43,68 @@
 - MySQL 8.0+
 - Redis 6.0+
 
-### 本地开发
+### 获取代码
 
 ```bash
-# 克隆项目
-git clone https://github.com/gongxings/ai-creator.git
-cd ai-creator
+git clone https://github.com/wiki-tangjr/pixel-ai-creator.git
+cd pixel-ai-creator
+```
 
-# 后端
+### 启动后端
+
+```bash
 cd backend
 pip install -r requirements.txt
-cp .env.example .env  # 编辑配置
+cp ../.env.example ../.env
 python -m uvicorn app.main:app --reload
+```
 
-# 前端
+### 启动前端
+
+在另一个终端运行：
+
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-访问：前端 http://localhost:5173 | 后端 http://localhost:8000/docs
+开发地址：前端 `http://localhost:5173`，后端 API 文档 `http://localhost:8000/docs`。
 
-### Docker 部署
+## Docker 部署
 
-**方式一：使用外部数据库（推荐生产环境）**
-
-```bash
-cp .env.example .env
-# 编辑 .env，配置 DATABASE_URL 和 REDIS_URL
-docker-compose up -d --build
-```
-
-**方式二：完整部署（含 MySQL + Redis）**
+使用外部 MySQL 和 Redis：
 
 ```bash
 cp .env.example .env
-docker-compose -f docker-compose.full.yml up -d --build
+# 按实际环境填写数据库、Redis、JWT 与模型服务配置
+docker compose up -d --build
 ```
 
-启动后自动创建 22 张数据库表并初始化基础数据。
-
-## 🏗️ 技术栈
-
-| 后端 | 前端 |
-|------|------|
-| FastAPI | Vue 3 + TypeScript |
-| SQLAlchemy + MySQL | Element Plus |
-| Redis | Pinia |
-| JWT 认证 | Vite |
-
-## 📁 项目结构
-
-```
-ai-creator/
-├── backend/          # FastAPI 后端
-│   ├── app/
-│   │   ├── api/      # API 路由
-│   │   ├── models/   # 数据库模型
-│   │   ├── schemas/  # Pydantic 模型
-│   │   └── services/ # 业务逻辑
-│   └── requirements.txt
-├── frontend/         # Vue 前端
-│   ├── src/
-│   │   ├── api/      # API 接口
-│   │   ├── views/    # 页面组件
-│   │   └── store/    # 状态管理
-│   └── package.json
-├── docker-compose.yml
-└── docker-compose.full.yml
-```
-
-## ⚙️ 配置说明
-
-核心环境变量（`.env`）：
+如需在本地一并启动 MySQL 和 Redis：
 
 ```bash
-# 数据库
-DATABASE_URL=mysql+pymysql://user:pass@localhost:3306/ai_creator
-
-# Redis
-REDIS_URL=redis://localhost:6379/0
-
-# JWT
-SECRET_KEY=your-secret-key
-
-# AI API Keys
-OPENAI_API_KEY=sk-xxx
-ANTHROPIC_API_KEY=sk-ant-xxx
+cp .env.example .env
+docker compose -f docker-compose.full.yml up -d --build
 ```
 
-## 📚 文档
+更多部署选项见 [宝塔部署指南](DEPLOY_BAOTA.md) 及 `docs/` 下的文档。
+
+## 配置
+
+将 `.env.example` 复制为 `.env`，再填入运行环境所需的数据库、Redis、JWT 和模型服务参数。部署环境可参考 `deploy.env.example`。请只使用自己的密钥，并通过环境变量或部署平台的密钥管理功能提供；不要提交真实凭证。
+
+## 开发记录
+
+仓库包含项目开发约定 `.clinerules`、实现跟踪 `TRACKING_IMPLEMENTATION.md` 和阶段总结 `WORK_SUMMARY.md`，可用于了解功能迭代与验收记录。
+
+## 文档
 
 - [功能说明](docs/FEATURES.md)
-- [API文档](docs/API_REFERENCE.md)
+- [API 参考](docs/API_REFERENCE.md)
 - [部署指南](docs/DEPLOYMENT.md)
 - [数据库设计](docs/DATABASE.md)
 
-## 🤝 贡献
+## 许可
 
-欢迎提交 Issue 和 Pull Request！
-
-## 📄 开源协议
-
-[MIT License](LICENSE)
-
----
-
-## 关注一下
-
-| 公众号 | 解答群 |
-|--------|--------|
-| ![公众号](/assert/wechat_Official-Account.png) | ![联系进群](/assert/wechat.jpeg) |
-
-⭐ 如果这个项目对你有帮助，请给个 Star 支持一下！
+本项目许可信息见 [LICENSE](LICENSE)。使用、修改和再分发前，请核对本仓库所包含的上游代码、资源及其各自许可要求。
